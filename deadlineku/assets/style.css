@@ -1,0 +1,1242 @@
+/* Variabel warna: menyimpan warna utama agar mudah digunakan kembali dan diganti dari satu tempat. */
+:root {
+    color-scheme: light;
+    --p: #5994e7;
+    --p2: #387fcac0;
+    --link: var(--p);
+    --nav-bg: var(--p);
+    --bg: #eaf3fb;
+    --card: rgba(255, 255, 255, 0.88);
+    --card-alt: rgba(241, 246, 252, 0.92);
+    --hover: rgba(226, 238, 252, 0.75);
+    --tx: #1f2937;
+    --mut: #5b687a;
+    --bd: rgba(148, 163, 184, 0.35);
+    --input-bg: rgba(255, 255, 255, 0.92);
+    --btn-abu-bg: #e2e8f0;
+    --progress-bg: #dbe6f2;
+    --ok: #16853f;
+    --warn: #d97706;
+    --danger: #ce3e3e;
+    --info: #3585f6;
+    --ring: rgba(89, 148, 231, 0.25);
+    --shadow-sm: 0 4px 14px rgba(15, 35, 66, 0.06);
+    --shadow-md: 0 12px 28px rgba(15, 35, 66, 0.11);
+    --bg-glow: radial-gradient(circle at 15% 12%, rgba(56, 189, 248, 0.22) 0%, transparent 44%),
+               radial-gradient(circle at 85% 85%, rgba(37, 99, 235, 0.16) 0%, transparent 46%),
+               linear-gradient(155deg, #f3f8fd 0%, #e4effa 52%, #d4e6f7 100%);
+}
+
+/* Tema gelap: aktif saat atribut data-theme="dark" terpasang pada elemen root html. */
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --p: #0ea5e9;
+    --p2: #0284c7;
+    --link: #38bdf8;
+    --nav-bg: rgba(6, 18, 36, 0.82);
+    --bg: #030712;
+    --card: rgba(10, 25, 47, 0.78);
+    --card-alt: rgba(7, 19, 36, 0.88);
+    --hover: rgba(14, 48, 82, 0.65);
+    --tx: #f1f5f9;
+    --mut: #94a3b8;
+    --bd: rgba(56, 189, 248, 0.2);
+    --input-bg: rgba(4, 12, 24, 0.82);
+    --btn-abu-bg: rgba(30, 58, 95, 0.7);
+    --progress-bg: rgba(30, 58, 95, 0.7);
+    --ok: #22c55e;
+    --warn: #f59e0b;
+    --danger: #ef4444;
+    --info: #38bdf8;
+    --ring: rgba(56, 189, 248, 0.32);
+    --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.5);
+    --bg-glow: radial-gradient(circle at 18% 15%, rgba(14, 165, 233, 0.22) 0%, transparent 45%),
+               radial-gradient(circle at 82% 82%, rgba(6, 182, 212, 0.16) 0%, transparent 48%),
+               linear-gradient(155deg, #02050d 0%, #051326 42%, #092642 76%, #0c395c 100%);
+}
+
+/* box-sizing border-box membuat padding dan border sudah dihitung dalam lebar elemen. */
+* {
+    box-sizing: border-box;
+}
+
+/* Pengaturan dasar halaman: menghapus margin bawaan browser, memilih font, latar, teks, dan jarak baris. */
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg);
+    background-image: var(--bg-glow);
+    background-attachment: fixed;
+    color: var(--tx);
+    line-height: 1.5;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Container utama: membatasi lebar halaman maksimal 1100px, menempatkannya di tengah, dan memberi padding samping. */
+.wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+/* Kanvas ornamen latar belakang (partikel & cahaya laut) yang tidak mengganggu klik. */
+.bg-ornaments {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* Pengaturan khusus untuk elemen main agar memiliki tinggi minimum dan jarak atas-bawah. */
+main.wrap {
+    position: relative;
+    z-index: 1;
+    min-height: 75vh;
+    padding-top: 24px;
+    padding-bottom: 40px;
+}
+
+/* Semua link berwarna utama aplikasi dan tidak memiliki garis bawah bawaan. */
+a {
+    color: var(--link);
+    text-decoration: none;
+}
+
+/* Mengatur ukuran judul halaman utama. */
+h1 {
+    margin: 0 0 16px;
+    font-size: 1.5rem;
+}
+
+/* Mengatur ukuran judul bagian atau kartu. */
+h2 {
+    margin: 0 0 12px;
+    font-size: 1.1rem;
+}
+
+/* Latar navigasi menggunakan warna utama aplikasi. */
+.nav {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    background: linear-gradient(135deg, #5994e7 0%, #447bd4 100%);
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(59, 130, 246, 0.18);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+:root[data-theme="dark"] .nav {
+    background: var(--nav-bg);
+    border-bottom: 1px solid var(--bd);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* Isi navigasi disusun mendatar dengan Flexbox; flex-wrap membuat menu turun baris jika ruang tidak cukup. */
+.nav-in {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 12px 16px;
+}
+
+/* Tampilan logo atau nama aplikasi di navigasi. */
+.brand {
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+/* Area menu navigasi mengisi ruang sisa dan dapat berpindah baris. */
+.nav nav {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+/* Tampilan setiap tautan menu navigasi. */
+.nav nav a {
+    padding: 6px 12px;
+    border-radius: 6px;
+    color: #e0e7ff;
+    transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+/* Saat menu disorot atau aktif, latarnya menjadi putih transparan dan warnanya putih. */
+.nav nav a:hover,
+.nav nav a.aktif {
+    background: rgba(255, 255, 255, 0.18);
+    color: #fff;
+}
+
+.nav nav a:hover {
+    transform: translateY(-1px);
+}
+
+/* Tampilan nama, notifikasi, dan informasi pengguna di pojok kanan atas navigasi. */
+.user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+}
+
+/* Tautan logout diberi warna putih beserta garis bawah. */
+.user a.user-logout,
+.user > a {
+    color: #fff;
+    text-decoration: underline;
+}
+
+/* Pembungkus lonceng notifikasi pengingat deadline. */
+.notif {
+    position: relative;
+}
+
+/* Tombol pengalih tema terang/gelap di navbar dan halaman autentikasi. */
+.theme-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.theme-btn:hover {
+    background: rgba(255, 255, 255, 0.28);
+}
+
+.theme-btn svg {
+    transition: transform 0.22s ease;
+}
+
+.theme-btn:hover svg {
+    transform: rotate(15deg) scale(1.06);
+}
+
+.theme-btn .icon-sun {
+    display: none;
+}
+
+:root[data-theme="dark"] .theme-btn .icon-sun {
+    display: block;
+}
+
+:root[data-theme="dark"] .theme-btn .icon-moon {
+    display: none;
+}
+
+.theme-btn-float {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 900;
+    border: 1px solid var(--bd);
+    background: var(--card);
+    color: var(--tx);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1);
+}
+
+.theme-btn-float:hover {
+    background: var(--hover);
+}
+
+/* Tombol ikon lonceng di navbar. */
+.notif-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.notif-btn:hover,
+.notif-btn[aria-expanded="true"] {
+    background: rgba(255, 255, 255, 0.28);
+}
+
+/* Penekanan visual ringan bila ada tugas yang sudah terlambat. */
+.notif-btn.ada-terlambat {
+    background: rgba(206, 62, 62, 0.35);
+}
+
+.notif-btn.ada-terlambat:hover,
+.notif-btn.ada-terlambat[aria-expanded="true"] {
+    background: rgba(206, 62, 62, 0.5);
+}
+
+/* Angka jumlah pengingat pada sudut lonceng. */
+.notif-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border: 2px solid var(--nav-bg);
+    border-radius: 99px;
+    background: var(--danger);
+    color: #fff;
+    font-size: 0.68rem;
+    font-weight: 700;
+    line-height: 14px;
+    text-align: center;
+}
+
+.notif-btn.ada-terlambat .notif-badge {
+    animation: pulseBadge 2.2s infinite;
+}
+
+/* Panel dropdown pengingat deadline. */
+.notif-panel {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    z-index: 1000;
+    width: 340px;
+    max-width: calc(100vw - 32px);
+    overflow: hidden;
+    border: 1px solid var(--bd);
+    border-radius: 12px;
+    background: var(--card);
+    color: var(--tx);
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
+    text-align: left;
+    animation: fadeSlideDown 0.18s ease-out;
+}
+
+.notif-panel[hidden] {
+    display: none;
+}
+
+.notif-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--bd);
+    background: var(--card-alt);
+    font-size: 0.9rem;
+}
+
+.notif-sub {
+    color: var(--mut);
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.notif-sub.danger {
+    color: var(--danger);
+}
+
+.notif-list {
+    max-height: 320px;
+    overflow-y: auto;
+}
+
+.notif-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--bd);
+    color: var(--tx);
+    text-decoration: none;
+    transition: background 0.12s ease;
+}
+
+.notif-item:last-child {
+    border-bottom: 0;
+}
+
+.notif-item:hover {
+    background: var(--hover);
+}
+
+.notif-dot {
+    flex: 0 0 9px;
+    width: 9px;
+    height: 9px;
+    margin-top: 6px;
+    border-radius: 99px;
+    background: var(--warn);
+}
+
+.notif-dot.danger {
+    background: var(--danger);
+}
+
+.notif-dot.warn {
+    background: var(--warn);
+}
+
+.notif-dot.info {
+    background: var(--info);
+}
+
+.notif-body {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.notif-title {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--tx);
+    overflow-wrap: anywhere;
+}
+
+.notif-meta {
+    font-size: 0.78rem;
+    color: var(--mut);
+}
+
+.notif-empty {
+    padding: 20px 14px;
+    color: var(--mut);
+    font-size: 0.86rem;
+    text-align: center;
+}
+
+.notif-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
+    border-top: 1px solid var(--bd);
+    background: var(--card-alt);
+    font-size: 0.8rem;
+}
+
+.notif-foot a {
+    color: var(--link);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.notif-foot a:hover {
+    text-decoration: underline;
+}
+
+/* Badge role pengguna berbentuk kapsul transparan. */
+.role {
+    padding: 1px 8px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.2);
+    font-size: 0.75rem;
+}
+
+/* Kartu putih untuk mengelompokkan konten dengan border dan sudut membulat. */
+.card {
+    margin-bottom: 20px;
+    padding: 20px;
+    border: 1px solid var(--bd);
+    border-radius: 12px;
+    background: var(--card);
+    box-shadow: var(--shadow-sm);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.2s ease;
+}
+
+/* Grid statistik responsif: setiap kolom minimal lebarnya 170px. */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+/* Kotak statistik berisi angka dan deskripsi, dengan border kiri berwarna. */
+.stat {
+    padding: 16px;
+    border: 1px solid var(--bd);
+    border-left: 5px solid var(--p);
+    border-radius: 12px;
+    background: var(--card);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.stat:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Angka utama pada kotak statistik ditampilkan besar dan dalam satu baris sendiri. */
+.stat b {
+    display: block;
+    font-size: 1.8rem;
+}
+
+/* Keterangan pada kotak statistik menggunakan warna teks lembut dan ukuran lebih kecil. */
+.stat span {
+    color: var(--mut);
+    font-size: 0.9rem;
+}
+
+/* Status "belum" menggunakan warna kuning pada border kiri. */
+.stat.belum {
+    border-left-color: var(--warn);
+}
+
+/* Status "proses" menggunakan warna informasi biru pada border kiri. */
+.stat.proses {
+    border-left-color: var(--info);
+}
+
+/* Status "selesai" menggunakan warna hijau pada border kiri. */
+.stat.selesai {
+    border-left-color: var(--ok);
+}
+
+/* Status "terlambat" menggunakan warna merah pada border kiri. */
+.stat.terlambat {
+    border-left-color: var(--danger);
+}
+
+/* Tombol utama berwarna utama aplikasi, berbentuk kotak membulat, dan dapat diklik. */
+.btn {
+    display: inline-block;
+    padding: 8px 16px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--p);
+    color: #fff;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.18s ease, filter 0.15s ease;
+}
+
+/* Efek saat tombol utama diarahkan mouse: warna dibuat 10% lebih gelap dan sedikit terangkat. */
+.btn:hover {
+    filter: brightness(0.95);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.26);
+}
+
+.btn:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+/* Variasi tombol abu-abu untuk aksi sekunder atau pembatalan. */
+.btn.abu {
+    background: var(--btn-abu-bg);
+    color: var(--tx);
+}
+
+.btn.abu:hover {
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.12);
+}
+
+/* Variasi tombol merah untuk aksi berbahaya, misalnya hapus. */
+.btn.merah {
+    background: var(--danger);
+}
+
+.btn.merah:hover {
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.28);
+}
+
+/* Variasi tombol berukuran kecil untuk aksi dalam tabel atau daftar. */
+.btn.kecil {
+    padding: 4px 10px;
+    font-size: 0.8rem;
+}
+
+/* Bar aksi menempatkan elemen kiri dan kanan berjauhan serta dapat turun baris. */
+.bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+/* Form filter disusun mendatar, dengan elemen sejajar pada bagian bawah. */
+form.filter {
+    display: flex;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Label form ditampilkan sebagai blok dengan teks tebal dan jarak bawah. */
+label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* Tampilan seragam untuk input teks, dropdown, dan textarea. */
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--bd);
+    border-radius: 8px;
+    background: var(--input-bg);
+    color: var(--tx);
+    font: inherit;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.25s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--p);
+    box-shadow: 0 0 0 3px var(--ring);
+}
+
+/* Pada form filter, input dan dropdown hanya memiliki lebar sesuai isi/ketentuan. */
+form.filter input,
+form.filter select {
+    width: auto;
+}
+
+/* Setiap grup field form diberi jarak bawah agar tidak saling menempel. */
+.f {
+    margin-bottom: 14px;
+}
+
+/* Tabel mengisi seluruh lebar container, tanpa jarak antar border, dan menggunakan font lebih kecil. */
+.tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+}
+
+/* Header dan isi tabel diberi padding, garis bawah, serta rata kiri. */
+.tbl th,
+.tbl td {
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--bd);
+    text-align: left;
+    vertical-align: top;
+}
+
+/* Header tabel berwarna abu-abu muda, teksnya lembut, kapital, dan sedikit renggang. */
+.tbl th {
+    background: var(--card-alt);
+    color: var(--mut);
+    font-size: 0.8rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+.tbl tr {
+    transition: background-color 0.12s ease;
+}
+
+.tbl tr:hover td {
+    background: var(--hover);
+}
+
+/* Membuat area tabel dapat digeser secara horizontal jika lebarnya melebihi layar. */
+.scroll {
+    overflow-x: auto;
+}
+
+/* Teks kecil dan teks berclass mut menggunakan warna teks lembut. */
+small,
+.mut {
+    color: var(--mut);
+}
+
+/* Badge status berbentuk kapsul agar terlihat sebagai label status. */
+.badge {
+    padding: 2px 10px;
+    border-radius: 99px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Badge "belum" menggunakan latar kuning muda dan teks cokelat tua. */
+.badge.belum {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+/* Badge "proses" menggunakan latar biru muda dan teks biru tua. */
+.badge.proses {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+/* Badge "selesai" menggunakan latar hijau muda dan teks hijau tua. */
+.badge.selesai {
+    background: #dcfce7;
+    color: #166534;
+}
+
+:root[data-theme="dark"] .badge.belum {
+    background: rgba(245, 158, 11, 0.18);
+    color: #fcd34d;
+}
+
+:root[data-theme="dark"] .badge.proses {
+    background: rgba(59, 130, 246, 0.2);
+    color: #93c5fd;
+}
+
+:root[data-theme="dark"] .badge.selesai {
+    background: rgba(34, 197, 94, 0.18);
+    color: #86efac;
+}
+
+/* Teks tag dibuat kecil dan tebal untuk penanda status dengan variasi warna. */
+.tag {
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* Tag hijau untuk status positif atau berhasil. */
+.tag.ok {
+    color: var(--ok);
+}
+
+/* Tag kuning untuk status peringatan. */
+.tag.warn {
+    color: var(--warn);
+}
+
+/* Tag merah untuk status bahaya atau gagal. */
+.tag.danger {
+    color: var(--danger);
+}
+
+/* Tag biru untuk status informasi. */
+.tag.info {
+    color: var(--info);
+}
+
+/* Kotak pesan diberi padding, sudut membulat, dan jarak bawah. */
+.alert {
+    margin-bottom: 16px;
+    padding: 10px 14px;
+    border-radius: 8px;
+}
+
+/* Pesan sukses menggunakan latar hijau muda dan teks hijau tua. */
+.alert.sukses {
+    background: #dcfce7;
+    color: #166534;
+}
+
+/* Pesan error menggunakan latar merah muda dan teks merah tua. */
+.alert.error {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+:root[data-theme="dark"] .alert.sukses {
+    background: rgba(34, 197, 94, 0.16);
+    color: #86efac;
+    border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+:root[data-theme="dark"] .alert.error {
+    background: rgba(239, 68, 68, 0.16);
+    color: #fca5a5;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+/* Form inline tidak mengambil baris baru dan tampil sejajar dengan elemen lain. */
+form.inline {
+    display: inline;
+}
+
+/* Dropdown pada form inline memiliki lebar otomatis, padding kecil, dan font kecil. */
+form.inline select {
+    width: auto;
+    padding: 3px 6px;
+    font-size: 0.82rem;
+}
+
+/* Kartu autentikasi dibatasi lebar 400px dan diposisikan di tengah halaman. */
+.auth {
+    max-width: 400px;
+    margin: 40px auto;
+}
+
+/* Judul halaman autentikasi seperti login/register dibuat rata tengah. */
+.auth h1 {
+    text-align: center;
+}
+
+/* Tata letak split 2 kolom untuk halaman login dengan panel informasi DeadlineKu. */
+.auth-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 400px);
+    align-items: center;
+    gap: 36px;
+    margin: 28px auto 12px;
+    animation: fadeSlideUp 0.35s ease-out;
+}
+
+.auth-shell .auth {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 28px 26px;
+    box-shadow: var(--shadow-md);
+}
+
+.auth-sub {
+    margin: -8px 0 18px;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.auth-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    border: 1px solid var(--bd);
+    border-radius: 99px;
+    background: var(--card);
+    color: var(--link);
+    font-size: 0.8rem;
+    font-weight: 600;
+    box-shadow: var(--shadow-sm);
+}
+
+.auth-pill-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 99px;
+    background: var(--ok);
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22);
+}
+
+.auth-title {
+    margin: 14px 0 10px;
+    font-size: 2rem;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.auth-title span {
+    background: linear-gradient(135deg, var(--p), #6366f1);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+:root[data-theme="dark"] .auth-title span {
+    background: linear-gradient(135deg, #60a5fa, #a78bfa);
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+.auth-desc {
+    margin: 0 0 20px;
+    color: var(--mut);
+    font-size: 0.96rem;
+}
+
+.auth-preview {
+    overflow: hidden;
+    border: 1px solid var(--bd);
+    border-radius: 12px;
+    background: var(--card);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.auth-preview:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.auth-preview-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--bd);
+    background: var(--card-alt);
+    font-size: 0.84rem;
+    font-weight: 700;
+}
+
+.auth-preview-tbl th,
+.auth-preview-tbl td {
+    padding: 9px 14px;
+    font-size: 0.84rem;
+}
+
+.auth-preview-tbl tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.auth-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.auth-features span {
+    padding: 5px 11px;
+    border: 1px solid var(--bd);
+    border-radius: 99px;
+    background: var(--card);
+    color: var(--mut);
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+/* Kontainer progress bar berukuran minimum, tinggi 8px, dengan latar abu-abu dan sudut kapsul. */
+.progress {
+    min-width: 90px;
+    height: 8px;
+    overflow: hidden;
+    border-radius: 99px;
+    background: var(--progress-bg);
+}
+
+/* Bagian isi progress bar berwarna hijau dan tingginya memenuhi kontainer. */
+.progress i {
+    display: block;
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--ok), #34d399);
+    transition: width 0.4s ease;
+}
+
+/* Footer dibuat rata tengah dan menggunakan teks kecil berwarna lembut. */
+.foot {
+    position: relative;
+    z-index: 1;
+    padding: 20px;
+    color: var(--mut);
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+/* Grup tombol cetak di halaman laporan dan toolbar pratinjau cetak. */
+.print-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.btn-ico {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Elemen khusus cetak (disembunyikan saat di layar). */
+.print-only {
+    display: none;
+}
+
+.print-head {
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #1f2937;
+}
+
+.print-head strong {
+    font-size: 1.3rem;
+}
+
+.print-sub {
+    color: var(--mut);
+    font-size: 0.85rem;
+}
+
+.print-sign {
+    display: none;
+    justify-content: flex-end;
+    margin-top: 32px;
+    font-size: 0.88rem;
+    text-align: center;
+}
+
+.print-sign.show {
+    display: flex;
+}
+
+.print-sign-line {
+    display: inline-block;
+    min-width: 180px;
+    margin-top: 52px;
+    padding-top: 4px;
+    border-top: 1px solid #374151;
+    font-weight: 600;
+}
+
+/* Halaman pratinjau cetak laporan (laporan_cetak.php). */
+.print-page {
+    background: #eef1f7;
+}
+
+.print-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #fff;
+    border-bottom: 1px solid var(--bd);
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+}
+
+.print-toolbar-in {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 12px 16px;
+}
+
+.print-sheet {
+    max-width: 960px;
+    margin: 24px auto;
+    padding: 32px 36px;
+    border: 1px solid var(--bd);
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+
+.print-head-sheet {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #1f2937;
+}
+
+.print-head-sheet h1 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.print-head-sheet p {
+    margin: 2px 0 0;
+    color: var(--mut);
+    font-size: 0.95rem;
+}
+
+.print-head-right {
+    font-size: 0.85rem;
+    text-align: right;
+}
+
+.print-meta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 20px;
+    margin-bottom: 18px;
+    padding: 12px 14px;
+    border: 1px solid var(--bd);
+    border-radius: 8px;
+    background: #f9fafb;
+    font-size: 0.86rem;
+}
+
+.print-meta span {
+    display: block;
+    color: var(--mut);
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.print-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.print-tbl th,
+.print-tbl td {
+    border: 1px solid #d1d5db;
+    padding: 8px 10px;
+}
+
+/* Aturan khusus saat halaman dicetak agar navigasi, footer, dan elemen tertentu disembunyikan. */
+:root[data-theme="dark"] .notif-panel {
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+@media print {
+
+    .nav,
+    .foot,
+    .noprint,
+    .notif-panel,
+    .theme-btn,
+    .bg-ornaments {
+        display: none !important;
+    }
+
+    .print-only {
+        display: block !important;
+    }
+
+    .print-sign.print-only {
+        display: flex !important;
+    }
+
+    body,
+    .print-page {
+        background: #fff;
+        background-image: none;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .card,
+    .stat {
+        box-shadow: none;
+    }
+
+    .wrap,
+    .print-sheet {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .scroll {
+        overflow: visible;
+    }
+
+    .card {
+        padding: 0;
+        border: 0;
+    }
+
+    .tbl th,
+    .tbl td {
+        border: 1px solid #d1d5db;
+        padding: 7px 8px;
+    }
+}
+
+@media (max-width: 860px) {
+    .auth-shell {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        margin-top: 12px;
+    }
+
+    .auth-title {
+        font-size: 1.65rem;
+    }
+}
+
+/* Layar sempit: panel notifikasi memenuhi lebar layar dengan margin rapi. */
+@media (max-width: 640px) {
+    .notif-panel {
+        position: fixed;
+        top: 64px;
+        left: 16px;
+        right: 16px;
+        width: auto;
+        max-width: none;
+    }
+
+    .print-meta,
+    .print-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .print-sheet {
+        margin: 12px;
+        padding: 18px;
+    }
+}
+
+/* Aturan khusus: kotak pencarian memiliki lebar 280px saat namanya adalah "q". */
+ form.filter input[name="q"] {
+    width: 280px;
+}
+
+@keyframes fadeSlideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulseBadge {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55);
+    }
+    70% {
+        box-shadow: 0 0 0 6px rgba(239, 68, 68, 0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
